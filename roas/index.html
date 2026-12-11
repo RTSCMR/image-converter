@@ -4,18 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حاسبة تعادل الإعلانات</title>
-<meta name="description" content="حاسبة عربية مجانية لأصحاب المتاجر الإلكترونية تحسب أعلى تكلفة إعلان للطلب وعائد الإعلان (ROAS) المطلوب للتعادل وللربح.">
+<meta name="description" content="حاسبة عربية مجانية لأصحاب المتاجر الإلكترونية تحسب أعلى تكلفة إعلان للطلب وعائد الإعلان (ROAS) المطلوب للتعادل وللربح، وصافي ربح الحملة كاملة حسب عدد أيامها.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f4);--mut:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e3e5ea,#262b35);--panel:light-dark(#f6f7f9,#161a22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--violet:#8a5cf6}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f4);--mut:light-dark(#5b606b,#a3a9b5);--line:light-dark(#e3e5ea,#262b35);--panel:light-dark(#f6f7f9,#161a22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--violet:#8a5cf6;--gain:light-dark(#00804a,#2bd08a);--loss:light-dark(#c8201a,#ff6b63)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0 0 8px;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 6px;font-weight:700}
 .lead{color:var(--mut);margin:0 0 28px;max-width:60ch}
 .grid{display:grid;grid-template-columns:minmax(0,1fr);max-width:820px;gap:clamp(20px,3vw,40px);align-items:start}
 form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:14px}
@@ -28,6 +30,19 @@ label{font-size:15px}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--blue)}
 .sep{border:0;border-top:1px solid var(--line);margin:4px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;cursor:pointer;font-size:14px;text-align:center;padding:4px 8px}
+.seg label+label{border-inline-start:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:-3px}
+.hint{color:var(--mut);font-size:13px;margin:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:16px}
+.box h2{margin:0}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.fld{display:grid;gap:6px}
+.fld label{font-size:14px;color:var(--mut)}
+.end{margin-top:28px;display:grid;gap:6px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 button{font:600 15px "IBM Plex Sans Arabic",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -53,6 +68,18 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .warn.on{display:block}
 .how{margin-top:28px;color:var(--mut);font-size:15px}
 .how p{margin:4px 0}
+.camp{margin-top:36px}
+.net{border-radius:14px;padding:18px 20px;margin:0;border:2px solid var(--gain);background:color-mix(in srgb,var(--green) 9%,var(--bg))}
+.net.loss{border-color:var(--loss);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.net small{display:block;color:var(--mut);font-size:15px}
+.net b{display:block;font-size:clamp(40px,7vw,68px);line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gain)}
+.net.loss b{color:var(--loss)}
+.net b i{font-style:normal;font-size:.36em;color:var(--mut);margin-inline-start:6px}
+.net p{margin:6px 0 0;font-size:15px}
+.eq{margin:0;padding:0;list-style:none;font-size:15px}
+.eq li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
+.eq li b{font-variant-numeric:tabular-nums;white-space:nowrap;direction:ltr}
+.eq li.tot{border-bottom:0;font-weight:700}
 footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 32px;border-top:1px solid var(--line)}
 #toast{min-height:1.4em;font-size:14px;color:var(--green)}
 @media(prefers-reduced-motion:reduce){.bar div{transition:none}}
@@ -61,7 +88,7 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 32px;
 <body>
 <main class="band"><div class="wrap">
 <h1>كم تقدر تصرف على الإعلان لكل طلب؟</h1>
-<p class="lead">حط أرقام منتجك، وتطلع لك أعلى تكلفة إعلان للطلب قبل ما تخسر، وعائد الإعلان (ROAS) اللي لازم تشوفه في مدير الإعلانات.</p>
+<p class="lead">حط أرقام منتجك، وتطلع لك أعلى تكلفة إعلان للطلب قبل ما تخسر، وعائد الإعلان (ROAS) اللي لازم تشوفه في مدير الإعلانات، وكم يطلع لك صافي ربح في نهاية حملتك.</p>
 <div class="grid">
 <form id="f" autocomplete="off">
   <div class="row"><label for="price">سعر البيع للعميل</label><div class="in"><input id="price" inputmode="decimal" value="199"><span>ريال</span></div></div>
@@ -72,9 +99,6 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 32px;
   <label class="chk"><input type="checkbox" id="vat"> السعر شامل ضريبة القيمة المضافة ١٥٪</label>
   <hr class="sep">
   <div class="row"><label for="margin">الربح اللي تبيه من السعر</label><div class="in"><input id="margin" inputmode="decimal" value="15"><span>%</span></div></div>
-  <div class="row"><label for="budget">ميزانية الإعلان اليومية</label><div class="in"><input id="budget" inputmode="decimal" value="300"><span>ريال</span></div></div>
-  <div class="btns"><button type="button" class="pri" id="copy">انسخ النتيجة</button><button type="button" id="reset">رجّع المثال</button></div>
-  <div id="toast" role="status"></div>
 </form>
 <section class="res" aria-live="polite">
   <div class="warn" id="warn"><b>المنتج يخسر قبل الإعلان.</b> التكاليف أكبر من السعر، فأي ريال إعلان يزيد الخسارة. راجع السعر أو التكلفة أول.</div>
@@ -87,11 +111,44 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 32px;
   <div class="sub">
     <div class="card"><small>عشان تربح <span id="mTxt">15</span>٪ من السعر، خل تكلفة الطلب تحت</small><b id="tcpa">0</b></div>
     <div class="card"><small>وعائد الإعلان لازم يكون فوق</small><b id="troas">0</b></div>
-    <div class="card"><small>طلبات يومية تحتاجها عشان ما تخسر بميزانيتك</small><b id="orders">0</b></div>
   </div>
   <div class="how">
     <p>عائد الإعلان = مبيعات الإعلان ÷ صرف الإعلان، وهو الرقم اللي يطلع في سناب وميتا وتيك توك.</p>
     <p>إذا العائد عندك أقل من رقم التعادل، كل طلب من الإعلان يخسرك.</p>
+  </div>
+
+  <div class="camp box" id="camp">
+    <h2>حملتك كاملة: <span id="dTxt">7 أيام</span></h2>
+    <div class="f2">
+      <div class="fld"><label for="budget">الميزانية اليومية</label><div class="in"><input id="budget" inputmode="decimal" value="300"><span>ريال</span></div></div>
+      <div class="fld"><label for="days">عدد الأيام</label><div class="in"><input id="days" inputmode="numeric" value="7"><span>يوم</span></div></div>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="وش تتوقع من الحملة">
+      <label><input type="radio" name="mode" value="roas" checked> بالعائد (ROAS)</label>
+      <label><input type="radio" name="mode" value="cpa"> بتكلفة الطلب</label>
+    </div>
+    <div class="fld" id="rowRoas"><label for="eroas">العائد اللي تتوقعه من الإعلان</label><div class="in"><input id="eroas" inputmode="decimal" value="3"><span>x</span></div></div>
+    <div class="fld" id="rowCpa" hidden><label for="ecpa">تكلفة الطلب اللي تتوقعها من الإعلان</label><div class="in"><input id="ecpa" inputmode="decimal" value="40"><span>ريال</span></div></div>
+    <p class="hint">خذ الرقم من حملة سابقة في مدير الإعلانات، أو جرّب أكثر من رقم وشف متى يقلب الربح خسارة.</p>
+    <div class="net" id="net">
+      <small id="netLbl">صافي الربح في نهاية الحملة</small>
+      <b><span id="netV">0</span><i>ريال</i></b>
+      <p id="netMsg"></p>
+    </div>
+    <ul class="eq">
+      <li><span>صرف الإعلان كامل</span><b id="spend">0</b></li>
+      <li><span>الطلبات المتوقعة</span><b id="eOrders">0</b></li>
+      <li><span>المبيعات المتوقعة</span><b id="rev">0</b></li>
+      <li><span>ربح الطلبات قبل الإعلان (<span id="ppo">0</span> ريال للطلب)</span><b id="gross">0</b></li>
+      <li><span>ناقص صرف الإعلان</span><b id="minus">0</b></li>
+      <li class="tot"><span>صافي الربح</span><b id="netEq">0</b></li>
+      <li><span>طلبات يومية تحتاجها عشان ما تخسر</span><b id="orders">0</b></li>
+    </ul>
+    <p class="hint">صافي الربح = (الطلبات × ربح الطلب قبل الإعلان) − صرف الإعلان كامل. ما يدخل فيه راتب أو اشتراك منصة أو مصاريف ثابتة.</p>
+  </div>
+  <div class="end">
+    <div class="btns"><button type="button" class="pri" id="copy">انسخ النتيجة</button><button type="button" id="reset">رجّع المثال</button></div>
+    <div id="toast" role="status"></div>
   </div>
 </section>
 </div>
@@ -99,12 +156,15 @@ footer{color:var(--mut);font-size:14px;text-align:center;padding:24px 16px 32px;
 <footer>صنعها ريان – أخصائي نمو</footer>
 <script>
 {
-const ids=['price','cost','ship','fee','disc','margin','budget'];
-const def={price:'199',cost:'70',ship:'25',fee:'2.5',disc:'0',margin:'15',budget:'300',vat:false};
+const ids=['price','cost','ship','fee','disc','margin','budget','days','eroas','ecpa'];
+const def={price:'199',cost:'70',ship:'25',fee:'2.5',disc:'0',margin:'15',budget:'300',days:'7',eroas:'3',ecpa:'40',mode:'roas',vat:false};
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(',','.'));return isFinite(n)&&n>0?n:0};
 const f2=n=>n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:n%1?2:0});
 const f1=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const f0=n=>Math.round(n).toLocaleString('en-US');
+const sgn=n=>(n<0?'−':'')+f0(Math.abs(n));
+const dayWord=d=>d===1?'يوم واحد':d===2?'يومين':d>=3&&d<=10?d+' أيام':d+' يوم';
 function calc(i){
   const charged=i.price*(1-Math.min(i.disc,100)/100);
   const vat=i.vat?charged-charged/1.15:0;
@@ -112,16 +172,30 @@ function calc(i){
   const profit=charged-vat-fee-i.cost-i.ship;
   const want=charged*i.margin/100;
   const tcpa=profit-want;
+  // campaign
+  const days=Math.round(i.days);
+  const spend=i.budget*days;
+  let ord=0;
+  if(charged>0&&spend>0){
+    if(i.mode==='cpa'){ord=i.ecpa>0?spend/i.ecpa:0}
+    else{ord=spend*i.eroas/charged}
+  }
+  const rev=ord*charged;
+  const gross=ord*profit;
+  const net=gross-spend;
   return{charged,vat,fee,profit,
     beRoas:profit>0?charged/profit:null,
     tcpa,tRoas:tcpa>0?charged/tcpa:null,
-    orders:profit>0&&i.budget>0?Math.ceil(i.budget/profit):null};
+    orders:profit>0&&i.budget>0?Math.ceil(i.budget/profit):null,
+    days,spend,ord,rev,gross,net};
 }
-function read(){const o={};ids.forEach(k=>o[k]=num($(k).value));o.vat=$('vat').checked;return o}
+function mode(){return document.querySelector('input[name=mode]:checked').value}
+function read(){const o={};ids.forEach(k=>o[k]=num($(k).value));o.vat=$('vat').checked;o.mode=mode();return o}
 let last='';
 function draw(){
   const i=read(),r=calc(i);
   const bad=r.profit<=0;
+  $('rowRoas').hidden=i.mode!=='roas';$('rowCpa').hidden=i.mode!=='cpa';
   $('warn').classList.toggle('on',bad&&r.charged>0);
   $('cpa').textContent=bad?'0':f2(r.profit);
   $('roas').textContent=r.beRoas?f1(r.beRoas):'—';
@@ -133,12 +207,38 @@ function draw(){
   const tot=parts.reduce((s,p)=>s+p[1],0)||1;
   $('bar').innerHTML=parts.map(p=>`<div style="width:${(p[1]/tot*100).toFixed(2)}%;background:${p[2]}"></div>`).join('');
   $('legend').innerHTML=parts.map(p=>`<li><span><em style="background:${p[2]}"></em>${p[0]}</span><b>${f2(p[1])} ر.س</b></li>`).join('');
-  last=`سعر البيع ${f2(r.charged)} ريال\nأعلى تكلفة إعلان للطلب: ${bad?0:f2(r.profit)} ريال\nعائد التعادل: ${r.beRoas?f1(r.beRoas)+'x':'—'}\nلربح ${f1(i.margin)}٪: تكلفة الطلب تحت ${r.tcpa>0?f2(r.tcpa):'—'} ريال وعائد فوق ${r.tRoas?f1(r.tRoas)+'x':'—'}`;
-  try{const s={};ids.forEach(k=>s[k]=$(k).value);s.vat=$('vat').checked;localStorage.setItem('roas-calc',JSON.stringify(s))}catch(e){}
+  // campaign block
+  const ready=r.days>0&&i.budget>0&&r.ord>0;
+  const loss=ready&&r.net<0;
+  $('dTxt').textContent=r.days>0?dayWord(r.days):'—';
+  $('net').classList.toggle('loss',loss);
+  $('netLbl').textContent=loss?'خسارة في نهاية الحملة':'صافي الربح في نهاية الحملة';
+  $('netV').textContent=ready?sgn(r.net):'—';
+  let msg='';
+  if(!r.days)msg='حط عدد أيام الحملة.';
+  else if(!i.budget)msg='حط ميزانية الإعلان اليومية.';
+  else if(!r.ord)msg=i.mode==='cpa'?'حط تكلفة الطلب المتوقعة.':'حط عائد الإعلان المتوقع.';
+  else if(bad)msg='كل طلب يخسر قبل الإعلان، فالحملة تخسر مهما كان العائد.';
+  else if(loss)msg=i.mode==='cpa'?`تكلفة الطلب ${f2(i.ecpa)} ريال فوق أعلى حد ${f2(r.profit)} ريال، فكل طلب يخسرك.`:`العائد ${f1(i.eroas)}x تحت عائد التعادل ${f1(r.beRoas)}x، فكل طلب يخسرك.`;
+  else msg=`يعني تقريبًا ${f0(r.net/r.days)} ريال ربح باليوم بعد الإعلان.`;
+  $('netMsg').textContent=msg;
+  $('spend').textContent=f0(r.spend)+' ريال';
+  $('eOrders').textContent=r.ord?'≈ '+f0(r.ord)+' طلب':'—';
+  $('rev').textContent=f0(r.rev)+' ريال';
+  $('ppo').textContent=f2(r.profit);
+  $('gross').textContent=sgn(r.gross)+' ريال';
+  $('minus').textContent='−'+f0(r.spend)+' ريال';
+  $('netEq').textContent=ready?sgn(r.net)+' ريال':'—';
+  $('netEq').style.color=ready?(loss?'var(--loss)':'var(--gain)'):'';
+  const exp=i.mode==='cpa'?`تكلفة طلب متوقعة ${f2(i.ecpa)} ريال`:`عائد متوقع ${f1(i.eroas)}x`;
+  last=`سعر البيع ${f2(r.charged)} ريال\nأعلى تكلفة إعلان للطلب: ${bad?0:f2(r.profit)} ريال\nعائد التعادل: ${r.beRoas?f1(r.beRoas)+'x':'—'}\nلربح ${f1(i.margin)}٪: تكلفة الطلب تحت ${r.tcpa>0?f2(r.tcpa):'—'} ريال وعائد فوق ${r.tRoas?f1(r.tRoas)+'x':'—'}`+
+    (ready?`\n\nالحملة: ${r.days} يوم × ${f2(i.budget)} ريال = ${f0(r.spend)} ريال صرف، ${exp}\nطلبات متوقعة ≈ ${f0(r.ord)}، مبيعات ${f0(r.rev)} ريال\n${loss?'خسارة':'صافي الربح'} في نهاية الحملة: ${sgn(r.net)} ريال`:'');
+  try{const s={};ids.forEach(k=>s[k]=$(k).value);s.vat=$('vat').checked;s.mode=i.mode;localStorage.setItem('roas-calc',JSON.stringify(s))}catch(e){}
 }
-function load(s){ids.forEach(k=>$(k).value=s[k]??def[k]);$('vat').checked=!!s.vat}
+function load(s){ids.forEach(k=>$(k).value=s[k]??def[k]);$('vat').checked=!!s.vat;const m=s.mode==='cpa'?'cpa':'roas';document.querySelector(`input[name=mode][value=${m}]`).checked=true}
 try{const s=JSON.parse(localStorage.getItem('roas-calc')||'null');if(s)load(s)}catch(e){}
-$('f').addEventListener('input',draw);
+document.addEventListener('input',draw);
+document.addEventListener('change',draw);
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('reset').addEventListener('click',()=>{load(def);draw()});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(last);$('toast').textContent='تم النسخ'}catch(e){$('toast').textContent='ما قدرت أنسخ، انسخها يدويًا'}setTimeout(()=>$('toast').textContent='',2500)});
