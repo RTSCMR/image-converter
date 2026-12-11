@@ -4,3 +4,9 @@
 كل المعالجة تصير داخل جهازك، والصور ما تنرفع لأي سيرفر.
 
 الرابط: https://rtscmr.github.io/image-converter/
+
+## حاسبة تعادل الإعلانات
+
+تحسب أعلى تكلفة إعلان للطلب وعائد الإعلان (ROAS) للتعادل وللربح.
+
+الرابط: https://rtscmr.github.io/image-converter/roas/
